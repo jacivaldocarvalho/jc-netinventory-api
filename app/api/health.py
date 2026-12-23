@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.responses import error_responses
 from app.db.session import engine
 
 router = APIRouter(tags=["Health"])
@@ -14,9 +15,7 @@ def health_check() -> dict[str, str]:
 
 @router.get(
     "/ready",
-    responses={
-        503: {"description": "Database unavailable"},
-    },
+    responses=error_responses(503),
 )
 def readiness_check() -> dict[str, str]:
     try:

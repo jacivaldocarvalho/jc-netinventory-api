@@ -18,6 +18,23 @@ class DeviceService:
         self.session = session
         self.repository = DeviceRepository(session)
 
+    @staticmethod
+    def _get_conflict_message(
+        exc: IntegrityError,
+    ) -> str | None:
+        if getattr(exc.orig, "sqlstate", None) != "23505":
+            return None
+
+        diagnostics = getattr(exc.orig, "diag", None)
+        constraint = getattr(diagnostics, "constraint_name", None)
+
+        messages = {
+            "devices_hostname_key": "Hostname already exists",
+            "devices_management_ip_key": ("Management IP already exists"),
+        }
+
+        return messages.get(constraint)
+
     def create(self, data: DeviceCreate) -> Device:
         device = Device(**data.model_dump())
 
@@ -28,10 +45,10 @@ class DeviceService:
         except IntegrityError as exc:
             self.session.rollback()
 
-            if getattr(exc.orig, "sqlstate", None) == "23505":
-                raise DeviceConflictError(
-                    "Hostname or management IP already exists"
-                ) from exc
+            message = self._get_conflict_message(exc)
+
+            if message is not None:
+                raise DeviceConflictError(message) from exc
 
             raise
 
@@ -94,10 +111,10 @@ class DeviceService:
         except IntegrityError as exc:
             self.session.rollback()
 
-            if getattr(exc.orig, "sqlstate", None) == "23505":
-                raise DeviceConflictError(
-                    "Hostname or management IP already exists"
-                ) from exc
+            message = self._get_conflict_message(exc)
+
+            if message is not None:
+                raise DeviceConflictError(message) from exc
 
             raise
 

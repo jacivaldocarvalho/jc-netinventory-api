@@ -4,6 +4,8 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy.orm import Session
 
+from app.api.responses import error_responses
+from app.core.enums import DeviceStatus, DeviceType
 from app.db.session import get_db
 from app.schemas import (
     DeviceCreate,
@@ -35,6 +37,7 @@ ServiceDependency = Annotated[
     "",
     response_model=DeviceResponse,
     status_code=status.HTTP_201_CREATED,
+    responses=error_responses(409, 422, 500, 503),
 )
 def create_device(
     data: DeviceCreate,
@@ -48,14 +51,15 @@ def create_device(
 @router.get(
     "",
     response_model=DeviceListResponse,
+    responses=error_responses(422, 500, 503),
 )
 def list_devices(
     service: ServiceDependency,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
-    device_type: Annotated[str | None, Query(min_length=1, max_length=50)] = None,
+    device_type: Annotated[DeviceType | None, Query()] = None,
     vendor: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
-    status: Annotated[str | None, Query(min_length=1, max_length=20)] = None,
+    status: Annotated[DeviceStatus | None, Query()] = None,
 ) -> DeviceListResponse:
     devices, total = service.list(
         limit=limit,
@@ -76,6 +80,7 @@ def list_devices(
 @router.get(
     "/{device_id}",
     response_model=DeviceResponse,
+    responses=error_responses(404, 422, 500, 503),
 )
 def get_device(
     device_id: UUID,
@@ -89,6 +94,7 @@ def get_device(
 @router.patch(
     "/{device_id}",
     response_model=DeviceResponse,
+    responses=error_responses(404, 409, 422, 500, 503),
 )
 def update_device(
     device_id: UUID,
@@ -103,6 +109,7 @@ def update_device(
 @router.delete(
     "/{device_id}",
     status_code=status.HTTP_204_NO_CONTENT,
+    responses=error_responses(404, 422, 500, 503),
 )
 def delete_device(
     device_id: UUID,

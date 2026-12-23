@@ -36,7 +36,11 @@ def test_readiness_database_unavailable(client, monkeypatch):
 
     assert response.status_code == 503
     assert response.json() == {
-        "detail": "Database unavailable",
+        "error": {
+            "code": "SERVICE_UNAVAILABLE",
+            "message": "Database unavailable",
+            "details": [],
+        }
     }
 
 
