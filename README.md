@@ -52,4 +52,3 @@ Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
 Telecommunications Engineer | DevOps Engineer | SRE | Networking
 
 [GitHub](https://github.com/jacivaldocarvalho) | [LinkedIn](https://www.linkedin.com/in/jacivaldocarvalho) | [Website](https://www.jacivaldocarvalho.com/)
-
