@@ -1,0 +1,19 @@
+services:
+  postgres-test:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: netinventory_test
+      POSTGRES_USER: netinventory_test
+      POSTGRES_PASSWORD: netinventory_test
+    ports:
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U netinventory_test -d netinventory_test
+      interval: 2s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
