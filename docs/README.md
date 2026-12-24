@@ -1,0 +1,59 @@
+
+# JC NetInventory API Documentation
+
+## Overview
+
+This documentation describes the architecture, API contracts, operational procedures, and security controls of JC NetInventory API.
+
+## Documentation Index
+
+| Document | Description |
+| --- | --- |
+| [Software Architecture](ARCHITECTURE.md) | Architecture, components, persistence, transactions, and design decisions |
+| [API Reference](API.md) | HTTP contracts, validation rules, CRUD examples, and integration |
+| [Operations Guide](OPERATIONS.md) | Deployment, diagnostics, maintenance, backup, and recovery procedures |
+| [Security](SECURITY.md) | Security controls, trust boundaries, residual risks, and production requirements |
+
+## Recommended Reading
+
+### Developers
+
+1. Project README.
+2. Software Architecture.
+3. API Reference.
+4. Security.
+
+### Network Engineers
+
+1. Project README.
+2. API Reference.
+3. Operations Guide.
+
+### DevOps and SRE Engineers
+
+1. Software Architecture.
+2. Operations Guide.
+3. Security.
+
+## Documentation Principles
+
+- English-language technical documentation.
+- Version-controlled documentation.
+- Reproducible operational commands.
+- Evidence-based technical claims.
+- Explicit architectural and security limitations.
+- Mermaid diagrams for architectural visualization.
+
+## Project Information
+
+| Property | Value |
+| --- | --- |
+| Project | JC NetInventory API |
+| Application version | 0.1.0 |
+| API version | v1 |
+| License | MIT |
+| Maintainer | Jacivaldo Carvalho |
+
+---
+
+[Back to project README](../README.md)

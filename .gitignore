@@ -26,3 +26,11 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+coverage.xml
+
+backups/
+
+# Suspended local demonstrations
+docs/assets/
+compose.demo.yaml

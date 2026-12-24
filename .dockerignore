@@ -32,3 +32,9 @@ compose.test.yaml
 
 .vscode
 .idea
+
+backups/
+
+# Suspended local demonstrations
+docs/assets/
+compose.demo.yaml
