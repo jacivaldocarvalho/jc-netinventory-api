@@ -24,7 +24,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 LABEL org.opencontainers.image.title="JC NetInventory API" \
       org.opencontainers.image.description="REST API for network infrastructure inventory management" \
-      org.opencontainers.image.version="0.1.0" \
+      org.opencontainers.image.version="0.2.0" \
       org.opencontainers.image.authors="Jacivaldo Carvalho" \
       org.opencontainers.image.source="https://github.com/jacivaldocarvalho/jc-netinventory-api" \
       org.opencontainers.image.licenses="MIT"

@@ -9,6 +9,7 @@ This documentation describes the architecture, API contracts, operational proced
 
 | Document | Description |
 | --- | --- |
+| [Make Target Contract](MAKEFILE.md) | Safe local environment, API, database, and quality commands |
 | [Software Architecture](ARCHITECTURE.md) | Architecture, components, persistence, transactions, and design decisions |
 | [API Reference](API.md) | HTTP contracts, validation rules, CRUD examples, and integration |
 | [Operations Guide](OPERATIONS.md) | Deployment, diagnostics, maintenance, backup, and recovery procedures |
@@ -20,9 +21,10 @@ This documentation describes the architecture, API contracts, operational proced
 ### Developers
 
 1. Project README.
-2. Software Architecture.
-3. API Reference.
-4. Security.
+2. Make Target Contract.
+3. Software Architecture.
+4. API Reference.
+5. Security.
 
 ### Network Engineers
 
@@ -50,7 +52,7 @@ This documentation describes the architecture, API contracts, operational proced
 | Property | Value |
 | --- | --- |
 | Project | JC NetInventory API |
-| Application version | 0.1.0 |
+| Application version | 0.2.0 |
 | API version | v1 |
 | License | MIT |
 | Maintainer | Jacivaldo Carvalho |

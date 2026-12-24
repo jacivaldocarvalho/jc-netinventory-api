@@ -7,7 +7,7 @@ from sqlalchemy import URL
 
 class Settings(BaseSettings):
     app_name: str = "JC NetInventory API"
-    app_version: str = "0.1.0"
+    app_version: str = "0.2.0"
     environment: str = "development"
     api_v1_prefix: str = "/api/v1"
 

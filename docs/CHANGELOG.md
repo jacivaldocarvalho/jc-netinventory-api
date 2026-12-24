@@ -4,11 +4,20 @@ All notable changes to JC NetInventory API will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-23
 
-### Planned
+### Added
 
-- Recorded API demonstrations and database recovery walkthroughs.
+- Added Make-first quick-start and documented all 31 user-facing targets.
+- Documented CRUD API checks, filters, pagination, errors, backups, testing,
+  troubleshooting, and operational limitations.
+
+### Improved
+
+- Hardened Make variable quoting for `FOLLOW` and custom test database values.
+- Removed the rigid 237-test maximum; the baseline remains required while
+  additional passing tests are allowed.
+- CI and local quality gates require 100% statement and branch coverage.
 
 ## [0.1.0] - 2026-12-23
 

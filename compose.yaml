@@ -14,7 +14,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: jc-netinventory-api:0.1.0
+    image: jc-netinventory-api:0.2.0
     restart: unless-stopped
     environment: *app-environment
     ports:
@@ -40,7 +40,7 @@ services:
       start_period: 10s
 
   migrate:
-    image: jc-netinventory-api:0.1.0
+    image: jc-netinventory-api:0.2.0
     restart: "no"
     environment: *app-environment
     command:

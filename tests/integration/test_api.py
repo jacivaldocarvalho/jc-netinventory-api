@@ -28,7 +28,7 @@ def test_openapi_schema(client: TestClient) -> None:
     schema = response.json()
 
     assert schema["info"]["title"] == "JC NetInventory API"
-    assert schema["info"]["version"] == "0.1.0"
+    assert schema["info"]["version"] == "0.2.0"
     assert "/health" in schema["paths"]
 
 

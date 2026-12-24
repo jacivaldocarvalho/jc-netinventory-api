@@ -18,6 +18,26 @@ The test database runs independently through `compose.test.yaml`.
 
 ## 3. Application Lifecycle
 
+### 3.0 Make-first workflow
+
+Use the repository Makefile for routine local operations:
+
+```bash
+make help
+make setup
+make build
+make up
+make status
+make ready
+```
+
+The 31 user-facing targets cover environment lifecycle, health and CRUD API
+checks, migrations, database inspection and backup, linting, formatting,
+isolated tests, coverage, and cleanup. `BASE_URL`, `COMPOSE_PROJECT`,
+`TEST_PROJECT`, `CURL_TIMEOUT`, `LIMIT`, `OFFSET`, filters, `DEVICE_ID`,
+`BODY_FILE`, `BACKUP_DIR`, and `BACKUP_FILE` are configurable. Invalid values
+fail before a command is run. `make down` preserves persistent volumes.
+
 ### 3.1 Start the Application
 
 For a fresh installation, create the environment configuration:
@@ -202,6 +222,16 @@ docker compose exec -T postgres sh -c \
 
 Backup files may contain sensitive infrastructure inventory information.
 
+The equivalent safe Make target is:
+
+```bash
+make db-backup BACKUP_DIR=backups
+```
+
+It creates a mode-600 custom-format backup, refuses overwrite, rejects absolute
+or parent-traversal paths, and removes only a partial file created by a failed
+attempt. Never place credentials in target arguments or filenames.
+
 Store backups outside version control and restrict access.
 
 ### 7.2 Inspect Backup Contents
@@ -315,6 +345,21 @@ The observed recovery does not represent a high-availability or automatic failov
 
 ## 10. Test Environment
 
+The preferred test workflow is isolated and does not use the production
+`postgres_data` volume:
+
+```bash
+make test-up
+make test
+make coverage
+make test-down
+```
+
+`make check` runs lint, format-check, migration, schema-drift validation, and
+one coverage run sequentially. It requires at least the 237-test baseline,
+100% statement and branch coverage, and treats warnings as errors. Test
+credentials are scoped to the test process and are not printed.
+
 Start the isolated database:
 
 ```bash
@@ -339,7 +384,7 @@ Run automated validation:
 ruff check .
 ruff format --check .
 python -m pip check
-python -m pytest --cov=app --cov-fail-under=95 -W error
+python -m pytest --cov=app --cov-fail-under=100 -W error
 ```
 
 Stop the isolated environment:

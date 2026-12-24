@@ -115,6 +115,21 @@ Production environments require:
 - Least-privilege database accounts.
 - Restricted access to configuration files.
 
+### 6.1 Makefile command safety
+
+The Makefile refuses to overwrite `.env`, does not print passwords, preserves
+volumes on normal teardown, and isolates test PostgreSQL through
+`compose.test.yaml` and `TEST_PROJECT`. API inputs use `jq` for JSON and URL
+encoding, bounded curl timeouts, UUID and pagination validation, and non-zero
+exit codes for HTTP failures. Backup paths reject absolute paths, parent
+traversal, and overwrites.
+
+User-controlled Make variables containing single quotes are rejected before
+recipe execution to prevent shell-quoting breakouts. `FOLLOW` and custom test
+database variables receive the same guard. These controls do not make arbitrary
+untrusted Makefile invocation safe: use trusted variable values and review
+custom `COMPOSE`, `PYTHON`, and path settings.
+
 ## 7. Container Security
 
 The application container uses:

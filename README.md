@@ -11,7 +11,7 @@ REST API for network and telecommunications infrastructure inventory management.
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-enabled-2496ED?logo=docker&logoColor=white)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 
 ## Overview
 
@@ -168,6 +168,25 @@ cp .env.example .env
 The example configuration contains development-only database credentials.
 
 Review the environment variables before starting the application.
+
+### Quick Start with Make
+
+The Makefile is the preferred local entry point. It wraps Docker Compose,
+Alembic, curl, jq, Ruff, and Pytest with validation and bounded timeouts.
+
+```bash
+make help
+make setup                 # refuses to overwrite an existing .env
+make build
+make up
+make health ready devices
+```
+
+Use `BASE_URL`, `COMPOSE_PROJECT`, `LIMIT`, `OFFSET`, `DEVICE_TYPE`, `VENDOR`,
+and `STATUS` to customize safe API checks. Use `make down` to stop services
+without removing the database volume. See [Make Target Contract](docs/MAKEFILE.md)
+for all 31 user-facing targets, parameters, exit-code behavior, CRUD examples,
+quality gates, backups, and troubleshooting guidance.
 
 ## Docker Deployment
 
@@ -396,7 +415,7 @@ python -m pytest \
   --cov=app \
   --cov-report=term-missing \
   --cov-report=xml \
-  --cov-fail-under=95 \
+  --cov-fail-under=100 \
   -W error
 ```
 
@@ -424,7 +443,7 @@ docker compose -p jc-netinventory-test \
 | Branch coverage | 100% |
 | Covered statements | 382 |
 | Covered branches | 32 |
-| Minimum required coverage | 95% |
+| Minimum required coverage | 100% |
 | Warnings | 0 |
 
 These metrics represent the locally validated development baseline. The CI badge reflects the current workflow status, while the test and coverage badges are maintained manually.

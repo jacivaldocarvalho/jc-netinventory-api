@@ -9,7 +9,7 @@ The API supports device registration, retrieval, updates, deletion, filtering, a
 
 | Property | Value |
 | --- | --- |
-| Application version | 0.1.0 |
+| Application version | 0.2.0 |
 | API version | v1 |
 | Base URL | http://127.0.0.1:8000 |
 | Resource prefix | /api/v1 |
@@ -29,7 +29,26 @@ The application is intended for local development and demonstration.
 
 The generated OpenAPI specification describes the implemented HTTP contracts.
 
-## 3. Endpoint Summary
+## 3. Make API Checks
+
+From the repository root, use the Make targets for bounded, non-interactive
+checks. `BASE_URL` defaults to `http://127.0.0.1:8000`.
+
+```bash
+make health ready docs
+make devices LIMIT=20 OFFSET=0 DEVICE_TYPE=router STATUS=active
+make device-create BODY_FILE=/path/to/device.json
+make device-get DEVICE_ID=<uuid>
+make device-update DEVICE_ID=<uuid> BODY_FILE=/path/to/patch.json
+make device-delete DEVICE_ID=<uuid>
+```
+
+JSON bodies are validated with `jq`; PATCH sends only supported fields present
+in the input object. UUIDs, pagination bounds, and documentation paths are
+validated before requests. `curl` returns non-zero for HTTP errors and keeps
+the API error response visible. DELETE accepts HTTP 204 without parsing JSON.
+
+## 4. Endpoint Summary
 
 | Method | Endpoint | Success Status |
 | --- | --- | --- |

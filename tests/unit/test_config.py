@@ -5,7 +5,7 @@ def test_default_settings() -> None:
     settings = Settings(_env_file=None)
 
     assert settings.app_name == "JC NetInventory API"
-    assert settings.app_version == "0.1.0"
+    assert settings.app_version == "0.2.0"
     assert settings.environment == "development"
     assert settings.api_v1_prefix == "/api/v1"
 
