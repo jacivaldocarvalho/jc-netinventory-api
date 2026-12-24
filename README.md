@@ -511,7 +511,7 @@ The application is intended for local development and demonstration. Authenticat
 | [API Reference](docs/API.md) | API contracts and integration examples |
 | [Operations Guide](docs/OPERATIONS.md) | Deployment, diagnostics, and recovery |
 | [Security](docs/SECURITY.md) | Security controls and residual risks |
-- [Changelog](CHANGELOG.md) — Release history, delivered features, and known limitations.
+| [Changelog](docs/CHANGELOG.md) | Release history, delivered features, and known limitations |
 
 ## Limitations
 

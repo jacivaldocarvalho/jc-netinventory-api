@@ -13,6 +13,7 @@ This documentation describes the architecture, API contracts, operational proced
 | [API Reference](API.md) | HTTP contracts, validation rules, CRUD examples, and integration |
 | [Operations Guide](OPERATIONS.md) | Deployment, diagnostics, maintenance, backup, and recovery procedures |
 | [Security](SECURITY.md) | Security controls, trust boundaries, residual risks, and production requirements |
+| [Changelog](CHANGELOG.md) | Release history, delivered features, and known limitations |
 
 ## Recommended Reading
 
